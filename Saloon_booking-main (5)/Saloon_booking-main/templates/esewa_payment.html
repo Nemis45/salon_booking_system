@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eSewa Payment Checkout</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background-color: #f4f4f4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .payment-container {
+            max-width: 400px;
+            margin: 60px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            border-top: 6px solid #60bb46; /* Official eSewa Green */
+        }
+        .logo-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .logo-section img {
+            width: 140px;
+        }
+        .payment-info {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f8fff6;
+            border: 1px dashed #60bb46;
+            border-radius: 8px;
+        }
+        .amount-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #60bb46;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        .form-group input:focus {
+            border-color: #60bb46;
+            outline: none;
+            box-shadow: 0 0 5px rgba(96, 187, 70, 0.3);
+        }
+        .btn-pay {
+            width: 100%;
+            background-color: #60bb46;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-pay:hover {
+            background-color: #4da338;
+        }
+        .cancel-link {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .cancel-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="booking-container" style="border-top: 6px solid #60bb46; max-width: 400px; margin: 50px auto; padding: 30px; background: #fff; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); font-family: 'Segoe UI', Arial, sans-serif;">
+    
+    <div style="text-align: center; margin-bottom: 25px;">
+         <img src="static/images/esewa.png" width="150"><br><br>
+    </div>
+
+    <h2 style="color: #60bb46; text-align: center; margin-top: 0;">eSewa Checkout</h2>
+    <p style="text-align: center; font-size: 1.1em; color: #333;">Total Amount: <strong>NPR {{ amount }}</strong></p>
+
+    <form action="/process_esewa_payment" method="post" autocomplete="off">
+        <input type="hidden" name="booking_id" value="{{ booking_id }}">
+
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">eSewa Mobile Number</label>
+                         <input type="tel"
+                             name="e_user_mobile"
+                             id="e_user_mobile"
+                             placeholder="98XXXXXXXX"
+                             pattern="98[0-9]{8}"
+                             maxlength="10"
+                             inputmode="numeric"
+                             autocomplete="off"
+                             style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px;"
+                             required>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600;">eSewa PIN</label>
+                     <input type="password"
+                         name="e_user_pin"
+                         id="e_user_pin"
+                         placeholder="Enter your 4-digit PIN"
+                         pattern="[0-9]{4}"
+                         maxlength="4"
+                         inputmode="numeric"
+                         autocomplete="off"
+                         style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px;"
+                         required>
+            <span style="font-size: 12px; color: #888;">Enter your 4-digit security PIN</span>
+        </div>
+
+        <button type="submit" style="width: 100%; padding: 14px; border: none; background: #60bb46; color: white; font-weight: bold; border-radius: 8px; cursor: pointer; font-size: 16px;">
+            PAY NPR {{ amount }} WITH ESEWA
+        </button>
+    </form>
+    
+    <a href="/book" style="display: block; text-align: center; margin-top: 20px; color: #777; text-decoration: none; font-size: 0.9em;">Cancel and go back</a>
+</div>
+
+</body>
+</html>

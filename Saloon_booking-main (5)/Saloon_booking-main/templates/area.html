@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Space | Glosse Beauty</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <h1>Glosse Beauty</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+        </nav>
+    </div>
+</header>
+
+<section class="gallery container">
+    <h2>Our Salon Space</h2>
+
+    <div class="gallery-images">
+        <img src="{{ url_for('static', filename='area1.jpg') }}">
+        <img src="{{ url_for('static', filename='area2.jpg') }}">
+        <img src="{{ url_for('static', filename='area3.jpg') }}">
+        <img src="{{ url_for('static', filename='area4.jpg') }}">
+        <img src="{{ url_for('static', filename='area5.jpg') }}">
+        <img src="{{ url_for('static', filename='area6.jpg') }}">
+    </div>
+
+    <br>
+    
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-container">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <h2>Glosse Beauty</h2>
+            <p>Feel Beautiful, Feel Confident</p>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+            <h3>Contact Us</h3>
+            <p>Address: Kamalpokhari, Kathmandu</p>
+            <p>Phone: +9810000000</p>
+            <p>Email: glossebeauty.com</p>
+        </div>
+
+        <!-- Hours -->
+        <div class="footer-hours">
+            <h3>Hours of Operation</h3>
+            <p>Sun - Thurs: 10:00 AM - 7:00 PM</p>
+            <p>Fri: 10:00 AM - 5:00 PM</p>
+            <p>Sat: Closed</p>
+        </div>
+
+        <!-- Socials -->
+        <div class="footer-socials">
+            <h3>Follow Us</h3>
+            <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a><br>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a><br>
+            <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+
+    </div>
+
+    <p style="margin-top:20px;">© 2026 Glosse Beauty. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

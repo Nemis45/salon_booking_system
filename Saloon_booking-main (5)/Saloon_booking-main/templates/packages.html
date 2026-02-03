@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Packages - Glosse Salon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <h1>Glosse Salon</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="{{ url_for('services_page') }}">Services</a>
+            <a href="/packages">Packages</a>
+            <a href="/contact">Contact</a>
+            {% if session.get('user_id') %}
+                <a href="/book" class="btn-book">Book Now</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="packages-section container">
+        <h1>Our Beauty Packages</h1>
+        <div class="package-cards">
+            <div class="package-card">
+                <h3>Basic Beauty Package</h3>
+                <p>Haircut + Basic Facial </p>
+                <p><strong>Price:</strong> NPR 1,999</p>
+                <br>
+                <a href="/book?package=Basic Package" class="btn-book">
+                    Book Now
+                </a>
+
+            </div>
+
+            <div class="package-card">
+                <h3>Classic Glow Package</h3>
+                <p>Haircut + Facial + Manicure + Pedicure</p>
+                <p><strong>Price:</strong> NPR 3,999</p><br>
+                <a href="/book?package=Classic Glow Package" class="btn-book">
+                    Book Now
+                </a>
+
+            </div>
+
+            <div class="package-card">
+                <h3>Bridal Glow Package</h3>
+                <p>Haircut + Hair Styling + Deep Cleansing Facial + Manicure + Pedicure</p>
+                <p><strong>Price:</strong> NPR 12,999</p><br>
+                <a href="/book?package=Bridal Glow Package" class="btn-book">
+                    Book Now
+                </a>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-container">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <h2>Glosse Beauty</h2>
+            <p>Feel Beautiful, Feel Confident</p>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+            <h3>Contact Us</h3>
+            <p>Address: Kamalpokhari, Kathmandu</p>
+            <p>Phone: +9810000000</p>
+            <p>Email: glossebeauty.com</p>
+        </div>
+
+        <!-- Hours -->
+        <div class="footer-hours">
+            <h3>Hours of Operation</h3>
+            <p>Sun - Thurs: 10:00 AM - 7:00 PM</p>
+            <p>Fri: 10:00 AM - 5:00 PM</p>
+            <p>Sat: Closed</p>
+        </div>
+
+        <!-- Socials -->
+        <div class="footer-socials">
+            <h3>Follow Us</h3>
+            <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a><br>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a><br>
+            <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+
+    </div>
+
+    <p style="margin-top:20px;">© 2026 Glosse Beauty. All rights reserved.</p>
+</footer>
+
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Facial Services | Glow Beauty Salon</title>
+    <style>
+        /* ================= FACIAL SERVICES PAGE ================= */
+        body.service-page {
+            background: #f7f3ee;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 30px 0;
+        }
+
+        .service-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px 40px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-container h1 {
+            text-align: center;
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .service-card {
+            background: #fff3e0;
+            padding: 20px 25px;
+            border-left: 5px solid black;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-card h2 {
+            margin: 0 0 10px 0;
+            font-size: 22px;
+            color: black;
+        }
+
+        .service-card p {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            text-decoration: none;
+            color: black;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #e0673c;
+        }
+    </style>
+</head>
+<body class="service-page">
+
+    <div class="service-container">
+        <h1>Facial Services</h1>
+
+        <div class="service-card">
+            <h2>Organic Facial – Rs. 2500 (45 mins)</h2>
+            <p>Our Organic Facial is designed using natural, chemical-free ingredients — like fresh fruit extracts, herbs, oils, and floral waters — to cleanse, hydrate, and restore your skin’s natural glow. Perfect for sensitive skin. Let your skin breathe, heal, and glow!</p>
+        </div>
+
+        <div class="service-card">
+            <h2>Deep Cleansing – Rs. 3000 (60 mins)</h2>
+            <p>Our Hydrafacial treatment is designed to deeply exfoliate your skin and unclog your pores, leaving your skin cleaner than ever. It extracts dirt and dead skin cells that cause dullness and acne, and refreshes your skin, making it smoother and more radiant.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>Smart Aging – Rs. 4500 (90 mins)</h2>
+            <p>Smart aging is about aging smartly with hydrafacial focusing on improving wrinkles, skin elasticity, fine lines, stimulates collagen & frequency usage. Includes double cleansing, scrubbing, infusing serums, Radio frequency, line sculpture, hand massage & jelly mask.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>Glass Skin – Rs. 4500 (90 mins)</h2>
+            <p>The famous Korean Facial includes triple cleanser, extracting impurities, removing blackheads & whiteheads, infusing the skin with rich ingredients into skin layers to nourish and hydrate skin looking like a glass from top. Complete the procedure with jelly for that glow.</p>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+    </div>
+
+</body>
+</html>

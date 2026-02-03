@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us - Glosse Beauty Salon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <h1>Glosse Beauty Salon</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/about_salon">About</a>
+                <a href="/services">Services</a>
+                <a href="/packages">Packages</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you! Please fill out the form below or use the contact information to reach us.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+            <form style="flex: 1; min-width: 300px; max-width: 400px;" method="post" action="mailto:glossebeauty@example.com">
+                <label for="name">Name:</label><br>
+                <input type="text" id="name" name="name" required style="width: 100%; padding: 8px; margin-bottom: 12px;"><br>
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" required style="width: 100%; padding: 8px; margin-bottom: 12px;"><br>
+                <label for="message">Message:</label><br>
+                <textarea id="message" name="message" rows="5" required style="width: 100%; padding: 8px; margin-bottom: 12px;"></textarea><br>
+                <button type="submit" class="btn-book">Send Message</button>
+            </form>
+            <div style="flex: 1; min-width: 250px;">
+                <h3>Contact Information</h3>
+                <p><strong>Address:</strong> Kamalpokhari, Kathmandu</p>
+                <p><strong>Phone:</strong> +9810000000</p>
+                <p><strong>Email:</strong> glossebeauty@example.com</p>
+                <h3>Hours of Operation</h3>
+                <p>Sun - Thurs: 10:00 AM - 7:00 PM</p>
+                <p>Fri: 10:00 AM - 5:00 PM</p>
+                <p>Sat: Closed</p>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h2>Glosse Beauty</h2>
+                <p>Feel Beautiful, Feel Confident</p>
+            </div>
+        </div>
+        <p style="margin-top:20px;">© 2026 Glosse Beauty. All rights reserved.</p>
+    </footer>
+</body>
+</html>

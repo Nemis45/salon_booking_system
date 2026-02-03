@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Successful</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .success-container {
+            text-align: center;
+            margin-top: 100px;
+        }
+        .checkmark {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            display: inline-block;
+            position: relative;
+        }
+        .checkmark::after {
+            content: '';
+            position: absolute;
+            left: 35px;
+            top: 20px;
+            width: 20px;
+            height: 40px;
+            border: solid white;
+            border-width: 0 4px 4px 0;
+            transform: rotate(45deg);
+        }
+        .success-message {
+            font-size: 24px;
+            margin: 20px 0;
+            color: #333;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .back-link:hover {
+            background-color: #0056b3;
+        }
+        .payment-section {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .payment-options {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        .payment-btn {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .payment-btn:hover {
+            background-color: #218838;
+        }
+        .payment-btn.khalti {
+            background-color: #563d7c;
+        }
+        .payment-btn.khalti:hover {
+            background-color: #4a2c5d;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="checkmark"></div>
+        <h1 class="success-message">Appointment Booked Successfully! 🎉</h1>
+        <p>Thank you for choosing our salon. We look forward to seeing you!</p>
+        
+        <div class="payment-section">
+            <h2>Proceed to Payment</h2>
+            <p>Please select your preferred payment method:</p>
+            <div class="payment-options">
+                <button class="payment-btn khalti" onclick="window.location.href='/khalti_payment'">Pay with Khalti</button>
+                <button class="payment-btn" onclick="window.location.href='/esewa_payment'">Pay with eSewa</button>
+            </div>
+        </div>
+        
+        <a href="/" class="back-link">Back to Home</a>
+    </div>
+</body>
+</html>

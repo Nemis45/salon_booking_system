@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Glosse Salon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="background: #fffaf0;">
+
+<header class="header">
+    <div class="container header-container">
+        <h1>Glosse Salon Admin</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<div style="display: flex; min-height: 100vh;">
+    <!-- Sidebar -->
+    <aside style="width: 220px; background: #fff; border-right: 1px solid #f0e6f6; padding: 30px 0 0 0; box-shadow: 2px 0 10px rgba(0,0,0,0.03);">
+        <nav style="display: flex; flex-direction: column; gap: 18px;">
+            <a href="#dashboard" style="padding: 14px 30px; color: #ff1493; font-weight: bold; text-decoration: none;">Dashboard</a>
+            <a href="#charts" style="padding: 14px 30px; color: #333; text-decoration: none;">Analytics & Charts</a>
+            <a href="#activities" style="padding: 14px 30px; color: #333; text-decoration: none;">Recent Activities</a>
+            <a href="#users" style="padding: 14px 30px; color: #333; text-decoration: none;">User Management</a>
+            <a href="#appointments" style="padding: 14px 30px; color: #333; text-decoration: none;">All Appointments</a>
+            <a href="/logout" style="padding: 14px 30px; color: #e74c3c; text-decoration: none;">Logout</a>
+        </nav>
+    </aside>
+
+    <div class="container" style="margin-top: 30px; flex: 1;">
+    <!-- Admin Cards -->
+    <div id="dashboard" style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px;">
+        <div class="card" style="min-width: 200px; background: #fff3e0;">
+            <h3>Total Users</h3>
+            <p style="font-size: 2em; font-weight: bold;">{{ total_users }}</p>
+        </div>
+        <div class="card" style="min-width: 200px; background: #e0f7fa;">
+            <h3>Today's Bookings</h3>
+            <p style="font-size: 2em; font-weight: bold;">{{ total_bookings_today }}</p>
+        </div>
+        <div class="card" style="min-width: 200px; background: #e8f5e9;">
+            <h3>Total Revenue</h3>
+            <p style="font-size: 2em; font-weight: bold;">NPR {{ revenue }}</p>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div id="charts" style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; margin-bottom: 40px;">
+        <div style="flex: 1; min-width: 350px; background: white; border-radius: 12px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+            <h3 style="text-align:center;">Bookings per Service Type</h3>
+            <canvas id="serviceBarChart"></canvas>
+        </div>
+        <div style="flex: 1; min-width: 350px; background: white; border-radius: 12px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+            <h3 style="text-align:center;">Appointment Trends (Last 7 Days)</h3>
+            <canvas id="weekLineChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div id="activities" style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); margin-bottom: 40px;">
+        <h3>Recent Activities</h3>
+        <table class="profile-table">
+            <tr>
+                <th>User</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+            {% for a in recent_activities %}
+            <tr>
+                <td>{{ a[1] }}</td>
+                <td>{{ a[2] }}</td>
+                <td>{{ a[3] }}</td>
+                <td>{{ a[4] }}</td>
+                <td>
+                  {% if a[5] == 'Confirmed' or a[5] == 'Paid' %}
+                    <span class="badge badge-confirmed">{{ a[5] }}</span>
+                  {% elif a[5] == 'Pending' %}
+                    <span class="badge badge-pending">{{ a[5] }}</span>
+                  {% elif a[5] == 'Cancelled' %}
+                    <span class="badge badge-cancelled">{{ a[5] }}</span>
+                  {% else %}
+                    <span class="badge">{{ a[5] }}</span>
+                  {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- User Management -->
+    <div id="users" style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); margin-bottom: 40px;">
+        <h3>All Registered Users</h3>
+        <table class="profile-table">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Admin</th>
+                <th>Actions</th>
+            </tr>
+            {% for u in users %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                
+                <td>{{ u[1] }}</td>
+                <td>{{ u[2] }}</td>
+                <td>{{ u[3] }}</td>
+                <td>{% if u[4] %}<span class="badge badge-confirmed">Yes</span>{% else %}No{% endif %}</td>
+                <td>
+    <a href="{{ url_for('edit_user', user_id=u[0]) }}" 
+       style="padding: 4px 12px; font-size: 13px; background: #333; color: white; text-decoration: none; border-radius: 4px; display: inline-block;">
+       Edit
+    </a>
+
+    <form action="{{ url_for('delete_user', user_id=u[0]) }}" method="POST" style="display:inline;">
+        <button type="submit" 
+                style="padding: 4px 12px; font-size: 13px; background: #e74c3c; color: white; border: none; border-radius: 4px; cursor: pointer;"
+                onclick="return confirm('Are you sure you want to delete {{ u[1] }}?')">
+            Delete
+        </button>
+    </form>
+</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- All Appointments Table -->
+    <div id="appointments" style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+        <h3>All Appointments</h3>
+        <table class="profile-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Package</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Payment Method</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr>
+                    <td>{{ appt.id }}</td>
+                    <td>{{ appt.name }}</td>
+                    <td>{{ appt.package or "-" }}</td>
+                    <td>{{ appt.service or "-" }}</td>
+                    <td>{{ appt.date }}</td>
+                    <td>{{ appt.time }}</td>
+                    <td><strong>{{ appt.payment_method or "N/A" }}</strong></td>
+                    <td class="status-{{ appt.status.lower() }}">
+                        {{ appt.status }}
+                    </td>
+                    <td>
+                        <form action="{{ url_for('change_appointment_status', appointment_id=appt.id) }}" method="post" style="display:inline;">
+                            <select name="status">
+                                <option value="Pending" {% if appt.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                <option value="Completed" {% if appt.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                <option value="Cancelled" {% if appt.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                            </select>
+                            <button type="submit">Update</button>
+                        </form>
+                        <form action="{{ url_for('delete_appointment', appointment_id=appt.id) }}" method="post" style="display:inline;">
+                            <button type="submit" onclick="return confirm('Delete this booking?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9">No bookings found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+
+    </div> <!-- end container -->
+</div> <!-- end flex -->
+
+<script>
+// Bookings per Service Type Bar Chart
+const serviceData = {
+    labels: {{ service_counts|map(attribute=0)|list|tojson }},
+    datasets: [{
+        label: 'Bookings',
+        data: {{ service_counts|map(attribute=1)|list|tojson }},
+        backgroundColor: '#ff1493',
+    }]
+};
+new Chart(document.getElementById('serviceBarChart'), {
+    type: 'bar',
+    data: serviceData,
+    options: {responsive: true, plugins: {legend: {display: false}}}
+});
+
+// Appointment Trends Line Chart
+const weekData = {
+    labels: {{ week_trends|map(attribute=0)|list|tojson }},
+    datasets: [{
+        label: 'Appointments',
+        data: {{ week_trends|map(attribute=1)|list|tojson }},
+        borderColor: '#43b66e',
+        backgroundColor: 'rgba(67,182,110,0.1)',
+        fill: true,
+        tension: 0.3
+    }]
+};
+new Chart(document.getElementById('weekLineChart'), {
+    type: 'line',
+    data: weekData,
+    options: {responsive: true, plugins: {legend: {display: false}}}
+});
+</script>
+
+</body>
+</html>

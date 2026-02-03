@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Glosse Beauty Salon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <h1>Glosse Beauty Salon</h1>
+        <nav>
+            <a href="/">Home</a>
+
+            <div class="dropdown">
+                <a href="#" class="dropbtn">About &#9662;</a>
+                <div class="dropdown-content">
+                    <a href="/about_salon">About Salon</a>
+                    <a href="/team">Our Team</a>
+                </div>
+            </div>
+
+            <a href="/services">Services</a>
+            <a href="/packages">Packages</a>
+            <a href="/contact">Contact</a>
+
+            {% if session.get('user_id') %}
+                <a href="/book" class="btn-book">Book Now</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>About Our Salon</h1><br><br>
+    <p> At Glosse Beauty Salon, we believe beauty is an experience, not just a service. 
+    We have been dedicated to helping clients feel confident, radiant, and truly pampered. Our salon combines creativity, skill, and the latest trends to deliver a complete beauty experience in a welcoming and elegant environment.</p>
+    <p> We offer a wide range of services designed to meet every beauty need:</p><br>
+    <p>Haircuts & Styling: Precision cuts, creative styling, and modern trends to bring out your best look. <br>
+    Lash Extensions & Treatments: From natural enhancements to dramatic lashes, we create looks that captivate.<br>
+    Nail Care: Manicures, pedicures, and artistic nail designs that are both beautiful and long-lasting.<br>
+    Facials & Skincare Treatments: Luxurious treatments tailored to your skin type for healthy, glowing results.<br><br>
+
+    Every service at Glosse is personalized, combining expert technique with attention to detail. 
+    We use high-quality products, prioritize hygiene, and continually update our skills to 
+    ensure that every client receives the best possible care.<br><br>
+
+    Our philosophy is simple: to make every client look beautiful, feel confident, and enjoy an experience that leaves them refreshed and inspired. Whether you’re here for a quick touch-up or a full pampering session, Glosse Beauty Salon is your destination for style, relaxation, and self-care.
+       </p>
+    <p>Our salon offers a relaxing, luxurious environment where our clients can pamper themselves and feel rejuvenated.</p>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-container">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <h2>Glosse Beauty</h2>
+            <p>Feel Beautiful, Feel Confident</p>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+            <h3>Contact Us</h3>
+            <p>Address: Kamalpokhari, Kathmandu</p>
+            <p>Phone: +9810000000</p>
+            <p>Email: glossebeauty.com</p>
+        </div>
+
+        <!-- Hours -->
+        <div class="footer-hours">
+            <h3>Hours of Operation</h3>
+            <p>Sun - Thurs: 10:00 AM - 7:00 PM</p>
+            <p>Fri: 10:00 AM - 5:00 PM</p>
+            <p>Sat: Closed</p>
+        </div>
+
+        <!-- Socials -->
+        <div class="footer-socials">
+            <h3>Follow Us</h3>
+            <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a><br>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a><br>
+            <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+
+    </div>
+
+    <p style="margin-top:20px;">© 2026 Glosse Beauty. All rights reserved.</p>
+</footer>
+
+
+</body>
+</html>
+
+

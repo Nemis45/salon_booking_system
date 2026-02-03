@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lash Services | Glow Beauty Salon</title>
+    <style>
+        /* ================= LASH SERVICES PAGE ================= */
+        body.service-page {
+            background: #f7f3ee;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 30px 0;
+        }
+
+        .service-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px 40px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-container h1 {
+            text-align: center;
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .service-card {
+            background: #fff3e0;
+            padding: 20px 25px;
+            border-left: 5px solid black;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-card h2 {
+            margin: 0 0 10px 0;
+            font-size: 22px;
+            color: black;
+        }
+
+        .service-card p {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            text-decoration: none;
+            color: black;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: black;
+        }
+    </style>
+</head>
+<body class="service-page">
+
+    <div class="service-container">
+        <h1>Lash Services</h1>
+
+        <div class="service-card">
+            <h2>CLASSIC – Rs. 2000</h2>
+            <p>Classic lash extensions involve applying a single synthetic lash to each natural lash. This method enhances the length and curl of your lashes, offering a natural and elegant look. Ideal for those seeking a subtle enhancement to their natural lashes.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>RUSSIAN – Rs. 2500</h2>
+            <p>Russian lash extensions, also known as volume lashes, involve applying multiple ultra-fine synthetic lashes to each natural lash. This technique creates a dense, fluffy, and dramatic effect, perfect for those desiring a more glamorous and bold lash look.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>HYBRID – Rs. 3000</h2>
+            <p>Hybrid lash extensions combine classic and volume techniques, blending single lashes with fans (multiple thinner lashes). This creates a fuller, more textured appearance than classic extensions alone, providing a balance between natural and voluminous looks.</p>
+        </div>
+
+        <div class="service-card">
+            <h2>LASH LIFT – Rs. 1500</h2>
+            <p>Lash lift is a semi-permanent treatment that curls your natural lashes from base to tip, giving them a lifted and voluminous appearance. Ideal for those who want to enhance their natural lashes without extensions.</p>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+    </div>
+
+</body>
+</html>

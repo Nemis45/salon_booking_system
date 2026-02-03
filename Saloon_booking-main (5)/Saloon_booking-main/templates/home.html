@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Glosse Saloon</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Font Awesome (for social icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <h1>Glosse Beauty</h1>
+
+        <nav>
+
+            <a href="/">Home</a>
+
+         <!-- About Dropdown -->
+        <div class="dropdown">
+             <a href="#">About</a>
+        <div class="dropdown-content">
+            <a href="/about_salon">About Salon</a>
+            <a href="/team">Our Team</a>
+        </div>
+    </div>
+
+    <!-- Services Dropdown -->
+         <div class="dropdown">
+        <a href="#">Services</a>
+        <div class="dropdown-content">
+            <a href="/services/Hair">Hair Care</a>
+            <a href="/services/Nails">Nail Care</a>
+            <a href="/services/Lashes">Eye Lashes</a>
+            <a href="/services/Skin">Skin Care</a>
+        </div>
+    </div>
+            <a href="/packages">Packages</a>
+            
+            
+
+        {% if session.get('user_id') %}
+            <a href="/profile">Profile</a>
+            <a href="/book" class="btn-book">Book Now</a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a> 
+        {% endif %}   
+        
+        </nav>
+    </div>
+</header>
+
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="{{ url_for('static', filename='dp.jpg') }}" alt="Salon">
+        <div class="hero-overlay">
+            <h1>Glosse Beauty</h1>
+            <p>Hair · Nails · Beauty</p>
+            <div class="hero-buttons">
+                
+                <a href="/book" class="btn btn-book">Book Online</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services container">
+    <h2>Our Finest Services</h2>
+
+    <div class="service-cards">
+
+        <a href="/service/haircare" class="card-link">
+            <div class="card">
+                <img src="{{ url_for('static', filename='service1.jpg') }}" alt="Hair">
+                <h3>Hair Styling</h3>
+                <p>Expert haircuts, coloring, and styling for every occasion.</p>
+            </div>
+        </a>
+
+        <a href="/service/skincare" class="card-link">
+            <div class="card">
+                <img src="{{ url_for('static', filename='service2.jpg') }}" alt="Facial">
+                <h3>Facial & Skin Care</h3>
+                <p>Relaxing facials using premium skincare products.</p>
+            </div>
+        </a>
+
+        <a href="/service/nailcare" class="card-link">
+            <div class="card">
+                <img src="{{ url_for('static', filename='service3.jpg') }}" alt="Nails">
+                <h3>Manicure & Pedicure</h3>
+                <p>Professional nail care and spa treatments.</p>
+            </div>
+        </a>
+
+        <a href="/service/eyelashes" class="card-link">
+            <div class="card">
+                <img src="{{ url_for('static', filename='service4.jpg') }}" alt="Lashes">
+                <h3>Lash Extension</h3>
+                <p>Mascara? Never heard of her.</p>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+
+    <!-- Experience Our Space -->
+    <section class="space container">
+        <h2>Experience Our Space</h2>
+        <p>Relax and enjoy a luxurious environment while we pamper you.<br><br></p>
+        <div class="space-gallery">
+            <img src="{{ url_for('static', filename='area1.jpg') }}" alt="Space1">
+            <img src="{{ url_for('static', filename='area2.jpg') }}" alt="Space2">
+        </div>
+        <!-- View More button -->
+        <div class="view-more-container">
+    <a href="{{ url_for('area') }}" class="view-more-btn">View More</a>
+</div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery container">
+        <h2>Gallery</h2>
+        <div class="gallery-images">
+            <img src="{{ url_for('static', filename='gallery1.jpg') }}" alt="">
+            <img src="{{ url_for('static', filename='gallery2.jpg') }}" alt="">
+            <img src="{{ url_for('static', filename='gallery3.jpg') }}" alt="">
+        </div>
+
+        <!-- View More button -->
+        <div class="view-more-container">
+    <a href="{{ url_for('gallery') }}" class="view-more-btn">View More</a>
+</div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-container">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <h2>Glosse Beauty</h2>
+            <p>Feel Beautiful, Feel Confident</p>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+            <h3>Contact Us</h3>
+            <p>Address: Kamalpokhari, Kathmandu</p>
+            <p>Phone: +9810000000</p>
+            <p>Email: glossebeauty.com</p>
+        </div>
+
+        <!-- Hours -->
+        <div class="footer-hours">
+            <h3>Hours of Operation</h3>
+            <p>Sun - Thurs: 10:00 AM - 7:00 PM</p>
+            <p>Fri: 10:00 AM - 5:00 PM</p>
+            <p>Sat: Closed</p>
+        </div>
+
+        <!-- Socials -->
+        <div class="footer-socials">
+            <h3>Follow Us</h3>
+            <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a><br>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a><br>
+            <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+
+    </div>
+
+    <p style="margin-top:20px;">© 2026 Glosse Beauty. All rights reserved.</p>
+</footer>
+
+
+</body>
+</html>

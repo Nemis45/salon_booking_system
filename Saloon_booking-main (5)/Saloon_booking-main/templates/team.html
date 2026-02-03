@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Team - Glosse Beauty Salon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <h1>Glosse Beauty Salon</h1>
+        <nav>
+            <a href="/">Home</a>
+
+            <div class="dropdown">
+                <a href="#" class="dropbtn">About &#9662;</a>
+                <div class="dropdown-content">
+                    <a href="/about_salon">About Salon</a>
+                    <a href="/team">Our Team</a>
+                </div>
+            </div>
+
+            <a href="{{ url_for('services_page') }}">Services</a>
+            <a href="/packages">Packages</a>
+            <a href="/contact">Contact</a>
+
+            {% if session.get('user_id') %}
+                <a href="/book" class="btn-book">Book Now</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Meet Our Team</h1>
+    <p>Our professional and talented team is passionate about beauty and wellness.
+    At Glosse Beauty, our team is the soul of everything we do. 
+    With a shared passion for beauty, wellness, and personalized care, our highly trained professionals 
+    are committed to delivering exceptional services across all our locations.
+    Whether you’re visiting for a haircut, facial, 
+    spa therapy, or a complete makeover, our team ensures every client feels 
+    heard, cared for, and transformed.</p>
+
+    <div class="team-cards">
+        <div class="card">
+            <img src="{{ url_for('static', filename='team1.jpg') }}" alt="Stylist 1">
+            <h3>Anna Smith</h3>
+            <p>
+            Anna Smith is the Founder and Managing Director of Glosse Beauty Salon.
+            Under her visionary leadership, the salon has become a benchmark in the beauty industry, 
+            establishing her as a key influencer and innovator in the field. </p>
+        </div>
+        <div class="card">
+            <img src="{{ url_for('static', filename='team2.jpg') }}" alt="Stylist 2">
+            <h3>Lisa Johnson</h3>
+            <p>Lisa Johnson leads Glosse’s marketing and brand strategy, 
+            crafting innovative campaigns that strengthen our presence and connect with clients. 
+            Her expertise in digital marketing and client engagement 
+            keeps Glosse at the forefront of the beauty industry. </p>
+        </div>
+        <div class="card">
+            <img src="{{ url_for('static', filename='team3.jpg') }}" alt="Stylist 3">
+            <h3>Harry Louis</h3>
+            <p>Harry Louis has been the integral part of the founding team, 
+            efficiently managing the services and staffs. 
+            Under his supervision, salon has broadened the scope of its services.</p>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-container">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <h2>Glosse Beauty</h2>
+            <p>Feel Beautiful, Feel Confident</p>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+            <h3>Contact Us</h3>
+            <p>Address: Kamalpokhari, Kathmandu</p>
+            <p>Phone: +9810000000</p>
+            <p>Email: glossebeauty.com</p>
+        </div>
+
+        <!-- Hours -->
+        <div class="footer-hours">
+            <h3>Hours of Operation</h3>
+            <p>Sun - Thurs: 10:00 AM - 7:00 PM</p>
+            <p>Fri: 10:00 AM - 5:00 PM</p>
+            <p>Sat: Closed</p>
+        </div>
+
+        <!-- Socials -->
+        <div class="footer-socials">
+            <h3>Follow Us</h3>
+            <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a><br>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a><br>
+            <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+
+    </div>
+
+    <p style="margin-top:20px;">© 2026 Glosse Beauty. All rights reserved.</p>
+</footer>
+
+
+</body>
+</html>
+
+

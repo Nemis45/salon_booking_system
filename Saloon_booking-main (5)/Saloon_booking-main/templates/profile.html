@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile | Glosse Salon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <h1>Glosse Salon</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <h2>My Profile</h2>
+
+    <!-- User Info -->
+    <div class="profile-card">
+        <p><strong>Name:</strong> {{ user[0] }}</p>
+        <p><strong>Email:</strong> {{ user[1] }}</p>
+    </div> <br>
+
+    <!-- Appointments -->
+    <h3>My Appointments</h3> <br>
+
+    {% if appointments and appointments|length > 0 %}
+        <table class="profile-table">
+            <tr>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a[0] }}</td>
+                <td>{{ a[1] }}</td>
+                <td>{{ a[2] }}</td>
+                <td>
+                  {% if a[3] == 'Confirmed' or a[3] == 'Paid' %}
+                    <span class="badge badge-confirmed">{{ a[3] }}</span>
+                  {% elif a[3] == 'Pending' %}
+                    <span class="badge badge-pending">{{ a[3] }}</span>
+                  {% elif a[3] == 'Cancelled' %}
+                    <span class="badge badge-cancelled">{{ a[3] }}</span>
+                  {% else %}
+                    <span class="badge">{{ a[3] }}</span>
+                  {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <div style="text-align:center; margin: 30px 0;">
+            <p>No appointments found.</p>
+            <a href="/book" class="btn-book">Book Now</a>
+        </div>
+    {% endif %}
+</div>
+ 
+</body>
+</html>

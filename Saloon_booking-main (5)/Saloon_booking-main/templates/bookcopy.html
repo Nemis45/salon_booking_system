@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment | Glosse Beauty</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* ================== Booking Styles ================== */
+        body.book-page {
+            background: #f7f3ee;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .booking-container {
+            max-width: 450px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .booking-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            border: none;
+            background: black;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #333;
+        }
+
+        .price {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .flash-message.error {
+            color: red;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: black;
+        }
+
+        /* ================== Modal Styles ================== */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6); 
+            overflow: auto;
+            transition: all 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto; 
+            padding: 20px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            position: relative;
+            animation: slideDown 0.3s ease;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #e74c3c;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body class="book-page">
+
+<div class="booking-container">
+    <h2>Book Appointment</h2>
+
+    <form method="POST">
+
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <!-- PACKAGE -->
+        <label>Package (optional)</label>
+        <select name="package">
+            <option value="">-- No Package --</option>
+            <option value="Basic Beauty Package" {% if selected_package == "Basic Beauty Package" %}selected{% endif %}>
+                Basic Beauty Package – NPR 2,999
+            </option>
+            <option value="Classic Glow Package" {% if selected_package == "Classic Glow Package" %}selected{% endif %}>
+                Classic Glow Package – NPR 4,999
+            </option>
+            <option value="Bridal Glow Package" {% if selected_package == "Bridal Glow Package" %}selected{% endif %}>
+                Bridal Glow Package – NPR 12,999
+            </option>
+        </select>
+
+        <!-- CATEGORY -->
+        <label>Service Category</label>
+        <select name="category" id="category" required>
+            <option value="">-- Select Category --</option>
+            {% for cat in categories %}
+                <option value="{{ cat }}">{{ cat }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Service</label>
+        <select name="service" id="service" required>
+            <option value="">-- Select Service --</option>
+        </select>
+
+        <p class="price" id="price-display"></p>
+
+        <!-- DATE -->
+        <label>Date</label>
+        <input type="date" name="date" id="date" required value="{{ selected_date }}">
+
+        <!-- TIME -->
+        <label>Time</label>
+        <select name="time" id="time" required>
+            {% for slot in slots %}
+                <option value="{{ slot }}">{{ slot }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash-message {{ category }}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <a href="/" class="back-link">← Back to Home</a>
+</div>
+
+<!-- ================== Modal HTML ================== -->
+<div id="myModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Booking Details</h2>
+        <p id="modal-text">Your selected service details will appear here.</p>
+        <button id="modal-confirm">Confirm</button>
+    </div>
+</div>
+
+<!-- ================== JS ================== -->
+<script>
+const services = {{ services_json|safe }};
+const category = document.getElementById("category");
+const service = document.getElementById("service");
+const priceDisplay = document.getElementById("price-display");
+
+// Populate services dynamically
+category.addEventListener("change", () => {
+    service.innerHTML = '<option value="">-- Select Service --</option>';
+    priceDisplay.textContent = "";
+
+    services.forEach(s => {
+        if (s.category === category.value) {
+            const opt = document.createElement("option");
+            opt.value = s.name;
+            opt.textContent = s.name;
+            opt.dataset.price = s.price;
+            service.appendChild(opt);
+        }
+    });
+});
+
+// Show price when service selected
+service.addEventListener("change", () => {
+    const selected = service.selectedOptions[0];
+    priceDisplay.textContent = selected ? `Price: Rs. ${selected.dataset.price}` : "";
+});
+
+// Block past dates
+const dateInput = document.getElementById("date");
+dateInput.min = new Date().toISOString().split("T")[0];
+
+// Block past time today
+const timeSelect = document.getElementById("time");
+dateInput.addEventListener("change", () => {
+    const today = new Date().toISOString().split("T")[0];
+    const now = new Date();
+
+    [...timeSelect.options].forEach(opt => {
+        opt.disabled = false;
+
+        if (dateInput.value === today) {
+            const [h, m] = opt.value.split(":");
+            const optTime = new Date();
+            optTime.setHours(h, m, 0);
+            if (optTime < now) opt.disabled = true;
+        }
+    });
+});
+
+// ================== Modal JS ==================
+const modal = document.getElementById("myModal");
+const modalText = document.getElementById("modal-text");
+const modalConfirm = document.getElementById("modal-confirm");
+const form = document.querySelector("form");
+
+// Show modal before form submit
+form.addEventListener("submit", (e) => {
+    e.preventDefault(); // prevent actual submit until modal confirmed
+    const name = form.name.value;
+    const serviceSelected = service.value;
+    const price = service.selectedOptions[0]?.dataset.price || "N/A";
+    const date = form.date.value;
+    const time = form.time.value;
+
+    modalText.innerHTML = `
+        <strong>Name:</strong> ${name}<br>
+        <strong>Service:</strong> ${serviceSelected}<br>
+        <strong>Price:</strong> Rs. ${price}<br>
+        <strong>Date:</strong> ${date}<br>
+        <strong>Time:</strong> ${time}
+    `;
+
+    modal.style.display = "block";
+});
+
+// Close modal
+document.querySelector(".close").onclick = () => modal.style.display = "none";
+window.onclick = (event) => { if(event.target === modal) modal.style.display = "none"; }
+
+// Confirm modal -> submit form
+modalConfirm.onclick = () => {
+    modal.style.display = "none";
+    form.submit();
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hair Services | Glow Beauty Salon</title>
+    <style>
+        /* ================= SERVICE PAGE STYLING ================= */
+        body.service-page {
+            background: #f7f3ee;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 30px 0;
+        }
+
+        .service-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px 40px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-container h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+            font-size: 28px;
+        }
+
+        .services-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .services-table th,
+        .services-table td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .services-table thead th {
+            background-color: black;
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .services-table tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s;
+        }
+
+        .services-table tbody tr:hover {
+            background-color: #fff3e0;
+        }
+
+        .services-table td {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: black;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #e0673c;
+        }
+    </style>
+</head>
+<body class="service-page">
+
+    <div class="service-container">
+        <h1>Hair Services</h1>
+
+        <table class="services-table">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Hair Cut</td>
+                    <td>Rs. 1800</td>
+                </tr>
+                <tr>
+                    <td>Advance Hair Cut</td>
+                    <td>Rs. 2500</td>
+                </tr>
+                <tr>
+                    <td>Fringe Cut</td>
+                    <td>Rs. 1000</td>
+                </tr>
+                <tr>
+                    <td>Bob Hair Cut</td>
+                    <td>Rs. 3000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+    </div>
+
+</body>
+</html>

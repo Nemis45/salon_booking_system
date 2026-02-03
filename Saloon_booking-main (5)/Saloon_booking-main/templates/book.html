@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment | Glosse Beauty</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body.book-page { background: #f7f3ee; font-family: 'Segoe UI', sans-serif; }
+        .booking-container { max-width: 450px; margin: 60px auto; background: white; padding: 30px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .booking-container h2 { text-align: center; margin-bottom: 25px; }
+        label { display: block; margin-top: 15px; font-weight: 600; }
+        input, select { width: 100%; padding: 10px; margin-top: 6px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+        
+        /* Red styling for booked slots */
+        option:disabled { color: #d9534f; background-color: #f9f9f9; font-style: italic; }
+
+        button { width: 100%; margin-top: 25px; padding: 12px; border: none; background: black; color: white; font-size: 16px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #333; }
+        .price { margin-top: 10px; font-weight: bold; color: #b08d57; }
+        .flash-message { margin-top: 15px; text-align: center; }
+        .flash-message.error { color: red; }
+        .flash-message.success { color: green; }
+        .back-link { display: block; margin-top: 20px; text-align: center; text-decoration: none; color: black; }
+
+        /* Modal Styles */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); }
+        .modal-content { background-color: #fff; margin: 10% auto; padding: 25px; border-radius: 12px; width: 90%; max-width: 450px; position: relative; }
+        .close { position: absolute; top: 10px; right: 15px; font-size: 28px; cursor: pointer; }
+        /* Makes disabled dropdowns look greyed out */
+select:disabled {
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+    color: #a0a0a0;
+}
+    </style>
+</head>
+
+<body class="book-page">
+
+<div class="booking-container">
+    <h2>Book Appointment</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="flash-message {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" id="bookingForm">
+        <label>Name</label>
+        <input type="text" name="name" value="{{ user_name }}" required pattern="^[A-Za-z\s]{2,30}$" title="Letters and spaces only">
+
+        <label>Package (optional)</label>
+<select name="package" id="package">
+    <option value="">-- No Package --</option>
+    
+  <option value="Basic Beauty Package" {% if selected_package == 'Basic Beauty Package' %}selected{% endif %}>
+    Basic Beauty Package – NPR 2,999
+</option>
+    
+    <option value="Classic Glow Package" 
+        {% if selected_package == 'Classic Glow Package' %}selected{% endif %}>
+        Classic Glow Package – NPR 4,999
+    </option>
+    
+    <option value="Bridal Glow Package" 
+        {% if selected_package == 'Bridal Glow Package' %}selected{% endif %}>
+        Bridal Glow Package – NPR 12,999
+    </option>
+</select>
+
+        <label>Service Category</label>
+        <select name="category" id="category">
+            <option value="" disabled selected>-- Select Category --</option>
+            {% for cat in categories %}
+                <option value="{{ cat }}">{{ cat }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Service</label>
+        <select name="service" id="service">
+            <option value="" disabled selected>-- Select Service --</option>
+        </select>
+
+        <p class="price" id="price-display"></p>
+
+        <label>Date</label>
+        <input type="date" name="date" id="date" required onchange="checkAvailability()">
+
+        <label>Time</label>
+        <select name="time" id="time" required>
+            <option value="" disabled selected>-- Choose Date First --</option>
+            {% for slot in slots %}
+                <option value="{{ slot }}">{{ slot }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Payment Method</label>
+        <select name="payment_method" id="payment_method" required>
+            <option value="" disabled selected>-- Select Payment Method --</option>
+            <option value="Cash at Salon">Cash at Salon</option>
+            <option value="eSewa">eSewa</option>
+            <option value="Khalti">Khalti</option> 
+        </select>
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+    <a href="/" class="back-link">← Back to Home</a>
+</div>
+
+<div id="myModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>Confirm Your Selection</h2>
+        <p id="modal-text" style="line-height: 1.6; background: #f9f9f9; padding: 15px; border-radius: 8px;"></p>
+        <button id="modal-confirm" style="background-color: #28a745;">Finalize Booking</button>
+    </div>
+</div>
+
+<script>
+// Data from Flask
+const services = {{ services_json | tojson }};
+const bookedSlots = {{ booked_slots | tojson }};
+
+const packageSelect = document.getElementById("package");
+const categorySelect = document.getElementById("category");
+const serviceSelect = document.getElementById("service");
+const priceDisplay = document.getElementById("price-display");
+const dateInput = document.getElementById("date");
+const timeSelect = document.getElementById("time");
+const modal = document.getElementById("myModal");
+const modalText = document.getElementById("modal-text");
+const modalConfirm = document.getElementById("modal-confirm");
+const form = document.getElementById("bookingForm");
+
+// Service filtering logic
+categorySelect.addEventListener("change", () => {
+    serviceSelect.innerHTML = '<option value="" disabled selected>-- Select Service --</option>';
+    services.forEach(s => {
+        if (s.category === categorySelect.value) {
+            const opt = document.createElement("option");
+            opt.value = s.name; opt.textContent = s.name; opt.dataset.price = s.price;
+            serviceSelect.appendChild(opt);
+        }
+    });
+});
+
+serviceSelect.addEventListener("change", () => {
+    const opt = serviceSelect.selectedOptions[0];
+    priceDisplay.textContent = opt ? `Price: Rs. ${opt.dataset.price}` : "";
+});
+
+packageSelect.addEventListener("change", () => {
+    if (packageSelect.value) {
+        categorySelect.disabled = true;
+        serviceSelect.disabled = true;
+    } else {
+        categorySelect.disabled = false;
+        serviceSelect.disabled = false;
+    }
+});
+
+// Set minimum date to today
+dateInput.min = new Date().toISOString().split("T")[0];
+
+// THE SLOT CHECKER
+function checkAvailability() {
+    const selectedDate = dateInput.value;
+    const options = timeSelect.options;
+
+    // Loop through time options (skip the first "Choose Date" option)
+    for (let i = 1; i < options.length; i++) {
+        const timeValue = options[i].value;
+        const combinedKey = `${selectedDate} ${timeValue}`;
+
+        if (bookedSlots.includes(combinedKey)) {
+            options[i].disabled = true;
+            options[i].text = timeValue + " (Booked)";
+        } else {
+            options[i].disabled = false;
+            options[i].text = timeValue;
+        }
+    }
+}
+
+// Modal handling
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const selectedItem = packageSelect.value || serviceSelect.value;
+    modalText.innerHTML = `
+        <strong>Name:</strong> ${form.name.value}<br>
+        <strong>Selection:</strong> ${selectedItem}<br>
+        <strong>Date:</strong> ${form.date.value}<br>
+        <strong>Time:</strong> ${form.time.value}<br>
+        <strong>Payment:</strong> ${form.payment_method.value}
+    `;
+    modal.style.display = "block";
+});
+
+document.getElementById("closeModal").onclick = () => modal.style.display = "none";
+
+modalConfirm.onclick = () => {
+    modalConfirm.disabled = true;
+    modalConfirm.innerText = "Processing...";
+
+    // 1. Unlock everything so data flows to Python
+    packageSelect.disabled = false;
+    categorySelect.disabled = false;
+    serviceSelect.disabled = false;
+
+    // 2. Remove 'required' from EVERYTHING right before submit 
+    // to bypass hidden browser blocks
+    const inputs = form.querySelectorAll('[required]');
+    inputs.forEach(input => input.removeAttribute('required'));
+
+    // 3. Force the submit
+    form.submit();
+};
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const packageSelect = document.getElementById('package');
+    const categorySelect = document.getElementById('category');
+    const serviceSelect = document.getElementById('service');
+
+    // Function to handle locking/unlocking
+    function syncSelection() {
+        // If a Package is selected
+        if (packageSelect.value !== "") {
+            categorySelect.disabled = true;
+            serviceSelect.disabled = true;
+            categorySelect.value = ""; 
+            serviceSelect.value = "";
+        } 
+        // If a Service Category is selected
+        else if (categorySelect.value !== "") {
+            packageSelect.disabled = true;
+            packageSelect.value = "";
+        } 
+        // If both are empty, enable everything
+        else {
+            packageSelect.disabled = false;
+            categorySelect.disabled = false;
+            serviceSelect.disabled = false;
+        }
+    }
+
+    // Listen for changes on Package
+    packageSelect.addEventListener('change', syncSelection);
+
+    // Listen for changes on Category (the start of the Service flow)
+    categorySelect.addEventListener('change', syncSelection);
+
+    // Initial check on page load
+    syncSelection();
+});
+</script>
+
+</body>
+</html>
